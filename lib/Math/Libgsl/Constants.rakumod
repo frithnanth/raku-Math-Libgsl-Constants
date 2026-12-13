@@ -16,7 +16,7 @@ INIT {
 	}
 }
 
-our $DYLIB-LOC is export = INIT {
+our Str $DYLIB-LOC is export = INIT {
 	if $*DISTRO.name eq 'macos' {
 		join '/',
 			run('gsl-config', '--prefix', :chomp, :out)
