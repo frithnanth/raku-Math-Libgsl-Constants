@@ -6,7 +6,6 @@
   "build-depends": [
   ],
   "depends": [
-	"NativeLibs"
   ],
   "description": "An interface to libgsl, the Gnu Scientific Library - constants and exceptions.",
   "license": "Artistic-2.0",
@@ -24,5 +23,5 @@
   ],
   "test-depends": [
   ],
-  "version": "0.0.14"
+  "version": "0.0.13"
 }

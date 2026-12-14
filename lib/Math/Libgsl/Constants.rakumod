@@ -2,43 +2,21 @@ use v6;
 
 unit module Math::Libgsl::Constants:ver<0.0.13>:auth<zef:FRITH>;
 
-use NativeLibs;
+use NativeCall;
 
-INIT {
-	if $*DISTRO.name eq 'macos' {
-		NativeLibs::Loader.load:
-		join '/',
-			run('gsl-config', '--prefix', :chomp, :out)
-				.out
-				.slurp(:close).trim,
-			'lib',
-			'libgslcblas.dylib';
-	}
+my \LIB = INIT {
+  run('/sbin/ldconfig', '-p', :chomp, :out)
+    .out
+    .slurp(:close)
+    .split("\n")
+    .grep(/^ \s+ libgsl\.so\. \d+ /)
+    .sort
+    .head
+    .comb(/\S+/)
+    .head
 }
 
-our Str $DYLIB-LOC is export = INIT {
-	if $*DISTRO.name eq 'macos' {
-		join '/',
-			run('gsl-config', '--prefix', :chomp, :out)
-				.out
-				.slurp(:close).trim,
-			'lib',
-			'libgsl.dylib';
-	} else {
-	  run('/sbin/ldconfig', '-p', :chomp, :out)
-	    .out
-	    .slurp(:close)
-	    .split("\n")
-	    .grep(/^ \s+ libgsl\.so\. \d+ /)
-	    .sort
-	    .head
-	    .comb(/\S+/)
-	    .head
-	}
-}
-
-
-our $gsl-version is export = cglobal($DYLIB-LOC, 'gsl_version', Str).Version;
+our $gsl-version is export = cglobal(LIB, 'gsl_version', Str).Version;
 
 constant GSL_PREC_DOUBLE  is export = 0; # Accuracy ≅ 2 * 10⁻¹⁶
 constant GSL_PREC_SINGLE  is export = 1; # Accuracy ≅ 10⁻⁷
