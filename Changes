@@ -1,7 +1,9 @@
 Revision history for Math-Libgsl-Constants
 
 {{$NEXT}}
-    - Internal change: define LIB using the INIT phaser
+
+0.0.14  2026-12-15T11:33:28Z
+    - Add support for MacOS
 
 0.0.13  2022-12-27T12:28:40Z
     - Add constants for the Wavelet module
